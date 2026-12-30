@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core'
-import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms'
+import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms'
 import { MatFormFieldModule } from '@angular/material/form-field'
 import { MatIcon } from '@angular/material/icon'
 import { MatInputModule } from '@angular/material/input'
+import { debounceTime } from 'rxjs'
 
 import { WeatherService } from '../weather/weather.service'
-import { debounceTime } from 'rxjs'
 
 @Component({
   selector: 'app-city-search',
@@ -21,7 +21,7 @@ import { debounceTime } from 'rxjs'
   ],
 })
 export class CitySearchComponent implements OnInit {
-  search = new FormControl('')
+  search = new FormControl('', [Validators.minLength(2)])
 
   constructor(private weatherService: WeatherService) {}
 
@@ -29,7 +29,7 @@ export class CitySearchComponent implements OnInit {
     this.search.valueChanges
       .pipe(debounceTime(1000))
       .subscribe((searchValue: string | null) => {
-        if (searchValue) {
+        if (searchValue && !this.search.invalid) {
           const userInput = searchValue.split(',').map((item) => item.trim())
           const city = userInput[0]
           const country = userInput[1] || ''
@@ -44,5 +44,10 @@ export class CitySearchComponent implements OnInit {
           }
         }
       })
+  }
+
+  getSearchErrorMessage() {
+    const invalid = this.search.hasError('minLength')
+    return invalid ? `Type more than one character to search` : ''
   }
 }

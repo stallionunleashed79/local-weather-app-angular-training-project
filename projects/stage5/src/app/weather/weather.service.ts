@@ -61,7 +61,7 @@ export class WeatherService implements IWeatherService {
   }
 
   private getCurrentWeatherHelper(params: HttpParams) {
-    params.set('appid', environment.appId)
+    params = params.set('appid', environment.appId)
     return this.httpClient
       .get<ICurrentWeatherData>(
         `${environment.baseUrl}api.openweathermap.org/data/2.5/weather`,
