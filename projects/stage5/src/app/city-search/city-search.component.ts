@@ -34,13 +34,9 @@ export class CitySearchComponent implements OnInit {
           const city = userInput[0]
           const country = userInput[1] || ''
           if (country) {
-            this.weatherService.getCurrentWeather(city, country).subscribe((data) => {
-              console.log(data)
-            })
+            this.weatherService.updateCurrentWeather(city, country)
           } else {
-            this.weatherService.getCurrentWeather(city).subscribe((data) => {
-              console.log(data)
-            })
+            this.weatherService.updateCurrentWeather(city)
           }
         }
       })
